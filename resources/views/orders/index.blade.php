@@ -2,6 +2,8 @@
 
 @section('title', __('panel.orders.title'))
 
+@section('plugins.TomSelect', true)
+
 @section('content')
     @if (session('success'))
         <div class="alert alert-success" role="alert">{{ session('success') }}</div>
