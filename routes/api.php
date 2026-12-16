@@ -15,4 +15,4 @@ Route::apiResource('exports', ExportController::class)
     ->names('api.exports')
     ->where(['export' => '[0-9]+']);
 
-Route::get('zip-codes/{zip_code}', [ZipCodeController::class, 'show'])->name('zip_codes.show');
+Route::get('zip-codes/{zip_code}', [ZipCodeController::class, 'show'])->name('api.zip_codes.show');
