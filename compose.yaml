@@ -21,6 +21,7 @@ services:
   worker:
     <<: *app
     command: ["php", "artisan", "queue:work"]
+    restart: unless-stopped
 
   postgres:
     image: postgres:17
