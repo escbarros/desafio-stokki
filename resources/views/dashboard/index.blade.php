@@ -8,7 +8,7 @@
     <div id="dashboard-error" class="alert alert-danger d-none" role="alert"></div>
 
     <div class="row">
-        <div class="col-lg-4 col-12">
+        <div class="col-xl-4 col-12">
             <div class="small-box text-bg-primary">
                 <div class="inner">
                     <h3 id="summary-orders-count" data-summary="orders_count">&hellip;</h3>
@@ -16,7 +16,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-lg-4 col-12">
+        <div class="col-xl-4 col-12">
             <div class="small-box text-bg-success">
                 <div class="inner">
                     <h3 id="summary-revenue-total" data-summary="revenue_total">&hellip;</h3>
@@ -24,7 +24,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-lg-4 col-12">
+        <div class="col-xl-4 col-12">
             <div class="small-box text-bg-info">
                 <div class="inner">
                     <h3 id="summary-average-ticket" data-summary="average_ticket">&hellip;</h3>
