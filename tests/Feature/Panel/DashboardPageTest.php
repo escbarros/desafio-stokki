@@ -16,12 +16,12 @@ class DashboardPageTest extends TestCase
         $this->get(route('dashboard'))
             ->assertOk()
             ->assertSeeInOrder([
-                'id="summary-orders-count"',
                 'Pedidos',
-                'id="summary-revenue-total"',
+                'id="summary-orders-count"',
                 'Total vendido',
-                'id="summary-average-ticket"',
+                'id="summary-revenue-total"',
                 'Ticket médio',
+                'id="summary-average-ticket"',
             ], false)
             ->assertSee('id="timeseries-chart"', false)
             ->assertSee('id="granularity"', false)
@@ -30,7 +30,33 @@ class DashboardPageTest extends TestCase
             ->assertSee('value="month"', false)
             ->assertSee('id="from"', false)
             ->assertSee('id="to"', false)
-            ->assertSee('Atualizar');
+            ->assertSee('Atualizar')
+            ->assertSee('Todo o período');
+    }
+
+    public function test_dashboard_page_renders_period_presets_and_both_rankings(): void
+    {
+        app()->setLocale('pt_BR');
+
+        $this->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('data-preset="7d"', false)
+            ->assertSee('data-preset="30d"', false)
+            ->assertSee('data-preset="90d"', false)
+            ->assertSee('data-preset="12m"', false)
+            ->assertSee('data-preset="all"', false)
+            ->assertSee('12 meses')
+            ->assertSee('id="ranking-products"', false)
+            ->assertSee('id="ranking-customers"', false)
+            ->assertSee('Produtos mais vendidos')
+            ->assertSee('Clientes que mais compraram')
+            ->assertSee('data-sort="orders_count"', false)
+            ->assertSee('data-sort="quantity"', false)
+            ->assertSee('data-sort="revenue"', false)
+            ->assertSee('Faturamento')
+            ->assertSee('Quantidade')
+            ->assertSee('Anterior')
+            ->assertSee('Próxima');
     }
 
     public function test_dashboard_page_loads_chartjs_and_points_to_the_api_endpoints(): void
@@ -39,7 +65,9 @@ class DashboardPageTest extends TestCase
             ->assertOk()
             ->assertSee('chart.js@4.6.2/dist/chart.umd.min.js', false)
             ->assertSee(json_encode(route('api.dashboard.summary')), false)
-            ->assertSee(json_encode(route('api.dashboard.timeseries')), false);
+            ->assertSee(json_encode(route('api.dashboard.timeseries')), false)
+            ->assertSee(json_encode(route('api.dashboard.top_products')), false)
+            ->assertSee(json_encode(route('api.dashboard.top_customers')), false);
     }
 
     public function test_other_panel_pages_do_not_load_chartjs(): void
