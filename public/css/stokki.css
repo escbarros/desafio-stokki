@@ -491,3 +491,80 @@ h1, h2, h3, h4, h5, h6 {
     border: 2px solid transparent;
     background-clip: padding-box;
 }
+
+/* Dashboard rankings and filters */
+:root,
+[data-bs-theme=light] {
+    --st-chart-2: #16a34a;
+}
+
+[data-bs-theme=dark] {
+    --st-chart-2: #4ade80;
+}
+
+.st-chart-box {
+    position: relative;
+    height: 340px;
+}
+
+.st-filter-bar .btn-group .btn.active {
+    background-color: var(--st-accent-soft);
+    border-color: var(--st-accent);
+    color: var(--st-accent);
+}
+
+.st-ranking-search {
+    max-width: 14rem;
+}
+
+.st-sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.st-sortable.st-sorted {
+    color: var(--st-accent);
+}
+
+.st-sortable.st-sorted[data-direction=desc]::after {
+    content: ' \2193';
+}
+
+.st-sortable.st-sorted[data-direction=asc]::after {
+    content: ' \2191';
+}
+
+.st-rank-col {
+    width: 2.5rem;
+}
+
+.st-name-col {
+    max-width: 16rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.st-revenue-cell {
+    position: relative;
+    white-space: nowrap;
+}
+
+.st-revenue-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--st-accent);
+    opacity: .55;
+    border-radius: 2px;
+}
+
+.st-ranking .table > :not(caption) > * > * {
+    padding: .55rem .6rem;
+}
+
+.st-ranking .table td {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
