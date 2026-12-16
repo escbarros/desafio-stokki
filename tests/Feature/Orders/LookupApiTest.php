@@ -13,7 +13,10 @@ class LookupApiTest extends TestCase
 
     public function test_it_25_lists_and_searches_customers(): void
     {
-        Customer::factory()->count(23)->create();
+        Customer::factory()
+            ->count(23)
+            ->sequence(fn ($sequence) => ['name' => sprintf('Cliente %02d', $sequence->index)])
+            ->create();
         Customer::factory()->create(['name' => 'Ana Souza']);
         Customer::factory()->create(['name' => 'Bruno Souza']);
 
