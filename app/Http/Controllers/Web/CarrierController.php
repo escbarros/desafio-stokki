@@ -6,8 +6,9 @@ use App\Actions\Carriers\CreateCarrier;
 use App\Actions\Carriers\DeleteCarrier;
 use App\Actions\Carriers\ListCarriers;
 use App\Actions\Carriers\UpdateCarrier;
+use App\Actions\Pagination\CountListTotal;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Carriers\IndexCarrierRequest;
+use App\Http\Requests\Carriers\IndexCarrierPageRequest;
 use App\Http\Requests\Carriers\StoreCarrierPanelRequest;
 use App\Http\Requests\Carriers\UpdateCarrierPanelRequest;
 use App\Models\Carrier;
@@ -16,13 +17,15 @@ use Illuminate\Http\RedirectResponse;
 
 class CarrierController extends Controller
 {
-    public function index(IndexCarrierRequest $request, ListCarriers $listCarriers): View
+    public function index(IndexCarrierPageRequest $request, ListCarriers $listCarriers, CountListTotal $countListTotal): View
     {
         $search = $request->validated('search');
 
         return view('carriers.index', [
-            'carriers' => $listCarriers->handle($search, 20)->withQueryString(),
+            'carriers' => $listCarriers->handle($search, 20),
             'search' => $search,
+            'page' => $request->integer('page', 1),
+            'total' => $countListTotal->handle('carriers', $listCarriers->query($search), ['search' => $search]),
         ]);
     }
 
