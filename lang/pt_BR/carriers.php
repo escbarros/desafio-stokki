@@ -45,8 +45,6 @@ return [
         'confirm_delete' => 'Excluir a transportadora :name?',
         'save' => 'Salvar',
         'cancel' => 'Cancelar',
-        'previous' => 'Anterior',
-        'next' => 'Próxima',
         'columns' => [
             'name' => 'Nome',
             'cnpj' => 'CNPJ',

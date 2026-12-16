@@ -32,8 +32,6 @@ return [
         'delete' => 'Excluir',
         'confirm_delete' => 'Excluir o pedido #:id?',
         'empty' => 'Nenhum pedido encontrado.',
-        'previous' => 'Anterior',
-        'next' => 'Próxima',
         'cancel' => 'Cancelar',
         'save' => 'Salvar',
         'select_placeholder' => 'Digite para buscar',
