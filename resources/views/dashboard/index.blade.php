@@ -75,7 +75,7 @@
     </div>
 
     <div class="row g-3">
-        <div class="col-xl-6 col-12">
+        <div class="col-xxl-6 col-12">
             @include('dashboard.partials.ranking', [
                 'key' => 'products',
                 'title' => __('dashboard.panel.top_products'),
@@ -83,7 +83,7 @@
                 'placeholder' => __('dashboard.panel.search_products'),
             ])
         </div>
-        <div class="col-xl-6 col-12">
+        <div class="col-xxl-6 col-12">
             @include('dashboard.partials.ranking', [
                 'key' => 'customers',
                 'title' => __('dashboard.panel.top_customers'),
@@ -235,7 +235,7 @@
                         color: muted,
                         scales: {
                             x: {grid: {display: false}, ticks: {color: muted, autoSkip: true, maxRotation: 0, maxTicksLimit: 12}},
-                            orders: {type: 'linear', position: 'left', beginAtZero: true, grid: {color: grid}, border: {display: false}, ticks: {color: muted, precision: 0}},
+                            orders: {type: 'linear', position: 'left', beginAtZero: true, grid: {color: grid}, border: {display: false}, ticks: {color: muted, precision: 0, callback: (value) => integer.format(value)}},
                             revenue: {type: 'linear', position: 'right', beginAtZero: true, grid: {drawOnChartArea: false}, border: {display: false}, ticks: {color: muted, callback: (value) => currency.format(value)}},
                         },
                         plugins: {

@@ -559,3 +559,12 @@ h1, h2, h3, h4, h5, h6 {
     opacity: .55;
     border-radius: 2px;
 }
+
+.st-ranking .table > :not(caption) > * > * {
+    padding: .55rem .6rem;
+}
+
+.st-ranking .table td {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
