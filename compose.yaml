@@ -6,6 +6,7 @@ x-app: &app
     target: development
   volumes:
     - .:/var/www/html
+    - vendor:/var/www/html/vendor
   depends_on:
     postgres:
       condition: service_healthy
@@ -49,3 +50,4 @@ services:
 
 volumes:
   postgres-data:
+  vendor:
