@@ -28,7 +28,7 @@
             <label for="product_id" class="form-label">{{ __('orders.panel.product') }}</label>
             <select id="product_id" name="product_id" class="@error('product_id') is-invalid @enderror" data-url="{{ route('api.products.index') }}" required>
                 @if ($product)
-                    <option value="{{ $product->id }}" data-data='@json(['id' => $product->id, 'name' => $product->name, 'price' => $product->price])' selected>{{ $product->name }}</option>
+                    <option value="{{ $product->id }}" data-price="{{ $product->price }}" selected>{{ $product->name }}</option>
                 @endif
             </select>
             @error('product_id')
@@ -70,6 +70,18 @@
     </div>
 </div>
 
+@push('css')
+    <style>
+        [data-bs-theme=dark] .ts-control,
+        [data-bs-theme=dark] .ts-control input,
+        [data-bs-theme=dark] .ts-control .item,
+        [data-bs-theme=dark] .ts-dropdown,
+        [data-bs-theme=dark] .ts-dropdown .option {
+            color: var(--bs-body-color);
+        }
+    </style>
+@endpush
+
 @push('js')
     <script>
         (() => {
@@ -83,8 +95,7 @@
                 return new TomSelect(element, {
                     valueField: 'id',
                     labelField: 'name',
-                    searchField: [],
-                    score: () => () => 1,
+                    searchField: ['name'],
                     maxItems: 1,
                     preload: 'focus',
                     loadThrottle: 300,
@@ -106,10 +117,10 @@
             const total = document.getElementById('order-total');
 
             const updateTotal = () => {
-                const price = product.options[product.getValue()]?.price;
+                const price = Number(product.options[product.getValue()]?.price ?? NaN);
                 const amount = parseInt(quantity.value, 10);
 
-                total.textContent = price === undefined || !(amount > 0) ? '\u2014' : currency.format((price * amount) / 100);
+                total.textContent = Number.isNaN(price) || !(amount > 0) ? '\u2014' : currency.format((price * amount) / 100);
             };
 
             product.on('change', updateTotal);

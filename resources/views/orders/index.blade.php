@@ -51,7 +51,7 @@
                             <td>{{ $order->product->name }}</td>
                             <td>{{ $order->carrier->name }}</td>
                             <td class="text-end">{{ $order->quantity }}</td>
-                            <td class="text-end">{{ Illuminate\Support\Number::currency($order->total / 100, 'BRL', 'pt_BR') }}</td>
+                            <td class="text-end text-nowrap">R$ {{ number_format($order->total / 100, 2, ',', '.') }}</td>
                             <td class="text-end text-nowrap">
                                 <a href="{{ route('orders.edit', $order) }}" class="btn btn-sm btn-outline-primary">{{ __('orders.panel.edit') }}</a>
                                 <form method="POST" action="{{ route('orders.destroy', $order) }}" class="d-inline"
