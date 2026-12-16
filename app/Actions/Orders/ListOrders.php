@@ -4,6 +4,7 @@ namespace App\Actions\Orders;
 
 use App\Models\Order;
 use Illuminate\Contracts\Pagination\CursorPaginator;
+use Illuminate\Database\Eloquent\Builder;
 
 class ListOrders
 {
@@ -12,12 +13,20 @@ class ListOrders
      */
     public function handle(?string $search, ?int $customerId, ?int $carrierId, int $perPage): CursorPaginator
     {
-        return Order::query()
+        return $this->query($search, $customerId, $carrierId)
             ->with(['customer', 'product', 'carrier'])
-            ->when($search, fn ($query, string $search) => $query->whereCustomerName($search))
-            ->when($customerId, fn ($query, int $customerId) => $query->where('customer_id', $customerId))
-            ->when($carrierId, fn ($query, int $carrierId) => $query->where('carrier_id', $carrierId))
             ->orderByDesc('id')
             ->cursorPaginate($perPage);
+    }
+
+    /**
+     * @return Builder<Order>
+     */
+    public function query(?string $search, ?int $customerId, ?int $carrierId): Builder
+    {
+        return Order::query()
+            ->when($search, fn ($query, string $search) => $query->whereCustomerName($search))
+            ->when($customerId, fn ($query, int $customerId) => $query->where('customer_id', $customerId))
+            ->when($carrierId, fn ($query, int $carrierId) => $query->where('carrier_id', $carrierId));
     }
 }

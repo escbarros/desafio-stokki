@@ -57,17 +57,6 @@
                 </tbody>
             </table>
         </div>
-        @if ($carriers->hasPages())
-            <div class="card-footer d-flex justify-content-between">
-                @if ($carriers->previousPageUrl())
-                    <a href="{{ $carriers->previousPageUrl() }}" class="btn btn-outline-secondary btn-sm">{{ __('carriers.panel.previous') }}</a>
-                @else
-                    <span></span>
-                @endif
-                @if ($carriers->nextPageUrl())
-                    <a href="{{ $carriers->nextPageUrl() }}" class="btn btn-outline-secondary btn-sm">{{ __('carriers.panel.next') }}</a>
-                @endif
-            </div>
-        @endif
+        <x-table-pagination :paginator="$carriers" route="carriers.index" :page="$page" :total="$total" :query="['search' => $search]" />
     </div>
 @stop

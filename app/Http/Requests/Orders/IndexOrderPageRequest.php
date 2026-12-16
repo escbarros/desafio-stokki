@@ -14,6 +14,7 @@ class IndexOrderPageRequest extends FormRequest
         return [
             'search' => ['nullable', 'string', 'min:2', 'max:255'],
             'cursor' => ['nullable', 'string'],
+            'page' => ['nullable', 'integer', 'min:1'],
         ];
     }
 
@@ -24,6 +25,7 @@ class IndexOrderPageRequest extends FormRequest
     {
         return [
             'search' => __('orders.attributes.search'),
+            'page' => __('pagination.page'),
         ];
     }
 }

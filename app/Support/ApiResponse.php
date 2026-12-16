@@ -20,7 +20,7 @@ final class ApiResponse
      * @param  CursorPaginator<array-key, mixed>  $paginator
      * @param  class-string<JsonResource>|null  $resource
      */
-    public static function paginated(CursorPaginator $paginator, string $message, ?string $resource = null): JsonResponse
+    public static function paginated(CursorPaginator $paginator, string $message, ?string $resource = null, ?int $total = null): JsonResponse
     {
         return self::success(
             $resource === null ? $paginator->items() : $resource::collection($paginator),
@@ -30,7 +30,7 @@ final class ApiResponse
                 'next_cursor' => $paginator->nextCursor()?->encode(),
                 'prev_cursor' => $paginator->previousCursor()?->encode(),
                 'has_more' => $paginator->hasMorePages(),
-            ],
+            ] + ($total === null ? [] : ['total_estimate' => $total]),
         );
     }
 
