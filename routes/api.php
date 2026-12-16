@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\CarrierController;
 use App\Http\Controllers\Api\V1\CustomerController;
 use App\Http\Controllers\Api\V1\DashboardController;
 use App\Http\Controllers\Api\V1\ExportController;
@@ -26,3 +27,7 @@ Route::apiResource('orders', OrderController::class)
 
 Route::get('customers', [CustomerController::class, 'index'])->name('api.customers.index');
 Route::get('products', [ProductController::class, 'index'])->name('api.products.index');
+
+Route::apiResource('carriers', CarrierController::class)
+    ->names('api.carriers')
+    ->where(['carrier' => '[0-9]+']);
