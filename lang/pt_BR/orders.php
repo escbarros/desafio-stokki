@@ -38,6 +38,30 @@ return [
         'save' => 'Salvar',
         'select_placeholder' => 'Digite para buscar',
         'no_results' => 'Nenhum resultado',
+
+        'exports' => [
+            'button' => 'Exportar CSV',
+            'title' => 'Exportar pedidos',
+            'from' => 'De',
+            'to' => 'Até',
+            'hint' => 'Deixe as datas em branco para exportar todos os pedidos.',
+            'submit' => 'Gerar exportação',
+            'close' => 'Fechar',
+            'download' => 'Baixar CSV',
+            'rows' => ':count linhas exportadas.',
+            'failed' => 'A exportação falhou. Tente novamente.',
+            'request_failed' => 'Não foi possível solicitar a exportação. Tente novamente.',
+            'status_failed' => 'Não foi possível consultar a exportação.',
+            'recent' => 'Últimas exportações',
+            'period' => 'Período',
+            'all_dates' => 'Todas as datas',
+            'statuses' => [
+                'pending' => 'Pendente',
+                'processing' => 'Processando',
+                'completed' => 'Concluída',
+                'failed' => 'Falhou',
+            ],
+        ],
     ],
 
     'attributes' => [
