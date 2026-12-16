@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Database\Factories\OrderFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -47,5 +49,16 @@ class Order extends Model
     public function carrier(): BelongsTo
     {
         return $this->belongsTo(Carrier::class)->withTrashed();
+    }
+
+    /**
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function whereCustomerName(Builder $query, string $name): void
+    {
+        $customerIds = Customer::query()->whereLike('name', "%{$name}%")->pluck('id');
+
+        $query->whereIn('customer_id', $customerIds);
     }
 }
