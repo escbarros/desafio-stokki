@@ -26,6 +26,7 @@
                     </form>
                 </div>
                 <div class="col-md-auto">
+                    <button type="button" class="btn btn-outline-secondary me-1" data-bs-toggle="modal" data-bs-target="#export-modal">{{ __('orders.panel.exports.button') }}</button>
                     <a href="{{ route('orders.create') }}" class="btn btn-primary">{{ __('orders.panel.new') }}</a>
                 </div>
             </div>
@@ -81,4 +82,6 @@
             @endif
         </div>
     </div>
+
+    @include('orders.partials.export')
 @stop
