@@ -21,7 +21,7 @@ class IndexesTest extends TestCase
             'orders by carrier' => ['orders', 'idx_orders_carrier_id', ['carrier_id'], false],
             'orders by creation date' => ['orders', 'idx_orders_created_at', ['created_at'], false],
             'unique carrier cnpj' => ['carriers', 'carriers_cnpj_unique', ['cnpj'], true],
-            'exports by filters and version' => ['exports', 'idx_exports_filters_version', ['created_from', 'created_to', 'data_version'], false],
+            'exports by filters and version' => ['exports', 'idx_exports_filters_version', ['created_from', 'created_to', 'customer_id', 'product_id', 'carrier_id', 'data_version'], false],
         ];
     }
 

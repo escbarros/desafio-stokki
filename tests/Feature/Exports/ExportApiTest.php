@@ -34,7 +34,16 @@ class ExportApiTest extends TestCase
         $response->assertAccepted()
             ->assertJsonPath('message', 'Exportação solicitada.')
             ->assertJsonPath('data.status', 'pending')
-            ->assertJsonPath('data.filters', ['created_from' => null, 'created_to' => null])
+            ->assertJsonPath('data.filters', [
+                'created_from' => null,
+                'created_to' => null,
+                'customer_id' => null,
+                'customer_name' => null,
+                'product_id' => null,
+                'product_name' => null,
+                'carrier_id' => null,
+                'carrier_name' => null,
+            ])
             ->assertJsonPath('data.download_url', null);
         $export = Export::sole();
         $this->assertSame($response->json('data.id'), $export->id);
@@ -117,7 +126,8 @@ class ExportApiTest extends TestCase
 
         $this->postJson('/api/v1/exports', ['created_from' => '2026-11-01'])
             ->assertAccepted()
-            ->assertJsonPath('data.filters', ['created_from' => '2026-11-01', 'created_to' => null]);
+            ->assertJsonPath('data.filters.created_from', '2026-11-01')
+            ->assertJsonPath('data.filters.created_to', null);
 
         Queue::assertPushed(GenerateOrdersCsv::class, 1);
     }

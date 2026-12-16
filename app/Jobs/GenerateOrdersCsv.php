@@ -80,6 +80,9 @@ class GenerateOrdersCsv implements ShouldQueue
     {
         return Order::query()
             ->with(['customer', 'product', 'carrier'])
+            ->when($this->export->customer_id, fn ($query, $id) => $query->where('customer_id', $id))
+            ->when($this->export->product_id, fn ($query, $id) => $query->where('product_id', $id))
+            ->when($this->export->carrier_id, fn ($query, $id) => $query->where('carrier_id', $id))
             ->when($this->export->created_from, fn ($query, $from) => $query->where('created_at', '>=', $from->startOfDay()))
             ->when($this->export->created_to, fn ($query, $to) => $query->where('created_at', '<', $to->addDay()->startOfDay()));
     }
