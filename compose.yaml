@@ -20,6 +20,7 @@ services:
 
   worker:
     <<: *app
+    user: www-data
     command: ["php", "artisan", "queue:work"]
     restart: unless-stopped
 
