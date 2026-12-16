@@ -22,7 +22,7 @@
         <div class="row g-3">
             @foreach ($fields as [$field, $width, $type])
                 <div class="{{ $width }}">
-                    <label for="{{ $field }}" class="form-label">{{ __("carriers.attributes.{$field}") }}</label>
+                    <label for="{{ $field }}" class="form-label">{{ Str::ucfirst(__("carriers.attributes.{$field}")) }}</label>
                     <input type="{{ $type }}" id="{{ $field }}" name="{{ $field }}" value="{{ old($field, $carrier?->{$field}) }}" class="form-control @error($field) is-invalid @enderror" @if ($field === 'state') maxlength="2" @endif>
                     @error($field)
                         <div class="invalid-feedback">{{ $message }}</div>
