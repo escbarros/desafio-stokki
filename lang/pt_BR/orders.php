@@ -38,13 +38,15 @@ return [
         'save' => 'Salvar',
         'select_placeholder' => 'Digite para buscar',
         'no_results' => 'Nenhum resultado',
+        'load_failed' => 'Não foi possível carregar o pedido.',
+        'save_failed' => 'Não foi possível salvar o pedido. Tente novamente.',
 
         'exports' => [
             'button' => 'Exportar CSV',
             'title' => 'Exportar pedidos',
             'from' => 'De',
             'to' => 'Até',
-            'hint' => 'Deixe as datas em branco para exportar todos os pedidos.',
+            'hint' => 'Deixe os filtros em branco para exportar todos os pedidos.',
             'submit' => 'Gerar exportação',
             'close' => 'Fechar',
             'download' => 'Baixar CSV',
@@ -53,6 +55,10 @@ return [
             'request_failed' => 'Não foi possível solicitar a exportação. Tente novamente.',
             'status_failed' => 'Não foi possível consultar a exportação.',
             'recent' => 'Últimas exportações',
+            'customer' => 'Cliente (opcional)',
+            'product' => 'Produto (opcional)',
+            'carrier' => 'Transportadora (opcional)',
+            'any' => 'Todos',
             'period' => 'Período',
             'all_dates' => 'Todas as datas',
             'statuses' => [

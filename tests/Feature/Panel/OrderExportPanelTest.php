@@ -45,4 +45,19 @@ class OrderExportPanelTest extends TestCase
             ->assertSee('Processando')
             ->assertSee('Conclu\u00edda', false);
     }
+
+    public function test_it_renders_the_optional_entity_filters_in_the_export_modal(): void
+    {
+        $this->get(route('orders.index'))
+            ->assertOk()
+            ->assertSee('name="customer_id"', false)
+            ->assertSee('name="product_id"', false)
+            ->assertSee('name="carrier_id"', false)
+            ->assertSee('data-url="'.route('api.customers.index').'"', false)
+            ->assertSee('data-url="'.route('api.products.index').'"', false)
+            ->assertSee('data-url="'.route('api.carriers.index').'"', false)
+            ->assertSee('Cliente (opcional)')
+            ->assertSee('Transportadora (opcional)')
+            ->assertSee('tom-select', false);
+    }
 }

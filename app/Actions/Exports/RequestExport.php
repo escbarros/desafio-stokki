@@ -9,15 +9,25 @@ use App\Support\DataVersion;
 
 class RequestExport
 {
+    private const FILTERS = ['created_from', 'created_to', 'customer_id', 'product_id', 'carrier_id'];
+
     public function __construct(private DataVersion $dataVersion) {}
 
-    public function handle(?string $createdFrom, ?string $createdTo): Export
+    /**
+     * @param  array<string, mixed>  $input
+     */
+    public function handle(array $input): Export
     {
+        $filters = [];
+
+        foreach (self::FILTERS as $filter) {
+            $filters[$filter] = $input[$filter] ?? null;
+        }
+
         $dataVersion = $this->dataVersion->current();
 
         $existing = Export::query()
-            ->where('created_from', $createdFrom)
-            ->where('created_to', $createdTo)
+            ->where($filters)
             ->where('data_version', $dataVersion)
             ->whereIn('status', [ExportStatus::Pending, ExportStatus::Processing, ExportStatus::Completed])
             ->latest('id')
@@ -28,8 +38,7 @@ class RequestExport
         }
 
         $export = Export::create([
-            'created_from' => $createdFrom,
-            'created_to' => $createdTo,
+            ...$filters,
             'data_version' => $dataVersion,
             'status' => ExportStatus::Pending,
         ]);

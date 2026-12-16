@@ -28,8 +28,7 @@ class ExportController extends Controller
     public function store(StoreExportRequest $request, RequestExport $requestExport): JsonResponse
     {
         $export = $requestExport->handle(
-            $request->validated('created_from'),
-            $request->validated('created_to'),
+            $request->validated(),
         );
 
         if ($export->wasRecentlyCreated) {

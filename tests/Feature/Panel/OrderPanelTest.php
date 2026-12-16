@@ -2,11 +2,9 @@
 
 namespace Tests\Feature\Panel;
 
-use App\Models\Carrier;
 use App\Models\Customer;
 use App\Models\Order;
 use App\Models\Product;
-use App\Support\DataVersion;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Redis;
 use Tests\TestCase;
@@ -29,7 +27,7 @@ class OrderPanelTest extends TestCase
 
         $response = $this->get(route('orders.index'))->assertOk();
 
-        $this->assertSame(50, substr_count($response->getContent(), '/edit"'));
+        $this->assertSame(50, substr_count($response->getContent(), 'data-order-id='));
         $response->assertSee('cursor=', false)->assertSee('Próxima');
     }
 
@@ -51,68 +49,38 @@ class OrderPanelTest extends TestCase
         $this->get(route('orders.index'))->assertSee('1.234,56');
     }
 
-    public function test_it_renders_the_create_form_with_tom_select(): void
+    public function test_it_renders_the_form_modal_with_tom_select_and_api_urls(): void
     {
-        $this->get(route('orders.create'))
+        $this->get(route('orders.index'))
             ->assertOk()
             ->assertSee('tom-select', false)
-            ->assertSee('id="customer_id"', false)
-            ->assertSee('id="order-total"', false);
+            ->assertSee('id="order-modal"', false)
+            ->assertSee('data-bs-target="#order-modal"', false)
+            ->assertSee('Novo pedido')
+            ->assertSee('id="order-customer"', false)
+            ->assertSee('id="order-total"', false)
+            ->assertSee(str_replace('/', '\/', route('api.orders.store')), false)
+            ->assertSee(str_replace('/', '\/', route('api.orders.update', ['order' => 0])), false)
+            ->assertSee(route('api.customers.index'), false)
+            ->assertSee(route('api.products.index'), false)
+            ->assertSee(route('api.carriers.index'), false);
     }
 
-    public function test_it_creates_an_order_with_the_computed_total(): void
-    {
-        $product = Product::factory()->create(['price' => 2500]);
-
-        $this->post(route('orders.store'), [
-            'description' => 'Pedido teste',
-            'customer_id' => Customer::factory()->create()->id,
-            'product_id' => $product->id,
-            'carrier_id' => Carrier::factory()->create()->id,
-            'quantity' => 3,
-            'total' => 1,
-        ])->assertRedirect(route('orders.index'))->assertSessionHas('success');
-
-        $this->assertDatabaseHas('orders', ['description' => 'Pedido teste', 'total' => 7500]);
-        $this->assertSame(1, app(DataVersion::class)->current());
-    }
-
-    public function test_it_returns_validation_errors_and_keeps_old_input(): void
-    {
-        $this->from(route('orders.create'))
-            ->post(route('orders.store'), ['description' => 'Mantida', 'quantity' => 0])
-            ->assertRedirect(route('orders.create'))
-            ->assertSessionHasErrors(['customer_id', 'product_id', 'carrier_id', 'quantity'])
-            ->assertSessionHasInput('description', 'Mantida');
-
-        $this->get(route('orders.create'))->assertSee('Mantida');
-        $this->assertDatabaseCount('orders', 0);
-    }
-
-    public function test_it_renders_the_edit_form_with_the_current_values(): void
-    {
-        $order = Order::factory()->for(Customer::factory()->create(['name' => 'Cliente Atual']))->create(['description' => 'Descricao atual']);
-
-        $this->get(route('orders.edit', $order))
-            ->assertOk()
-            ->assertSee('Cliente Atual')
-            ->assertSee('Descricao atual');
-    }
-
-    public function test_it_updates_an_order_and_recomputes_the_total(): void
+    public function test_it_renders_an_edit_trigger_per_order(): void
     {
         $order = Order::factory()->create();
-        $product = Product::factory()->create(['price' => 1000]);
 
-        $this->put(route('orders.update', $order), [
-            'description' => 'Atualizado',
-            'customer_id' => $order->customer_id,
-            'product_id' => $product->id,
-            'carrier_id' => $order->carrier_id,
-            'quantity' => 4,
-        ])->assertRedirect(route('orders.index'))->assertSessionHas('success');
+        $this->get(route('orders.index'))->assertSee('data-order-id="'.$order->id.'"', false);
+    }
 
-        $this->assertDatabaseHas('orders', ['id' => $order->id, 'description' => 'Atualizado', 'total' => 4000]);
+    public function test_it_no_longer_exposes_the_create_and_edit_pages(): void
+    {
+        $order = Order::factory()->create();
+
+        $this->get('/orders/create')->assertStatus(405);
+        $this->get("/orders/{$order->id}/edit")->assertNotFound();
+        $this->post('/orders', [])->assertStatus(405);
+        $this->put("/orders/{$order->id}", [])->assertStatus(405);
     }
 
     public function test_it_deletes_an_order(): void

@@ -28,6 +28,12 @@ class ExportResource extends JsonResource
             'filters' => [
                 'created_from' => $this->created_from?->toDateString(),
                 'created_to' => $this->created_to?->toDateString(),
+                'customer_id' => $this->customer_id,
+                'customer_name' => $this->customer?->name,
+                'product_id' => $this->product_id,
+                'product_name' => $this->product?->name,
+                'carrier_id' => $this->carrier_id,
+                'carrier_name' => $this->carrier?->name,
             ],
             'rows_count' => $this->rows_count,
             'download_url' => $downloadExpiresAt === null ? null : Storage::temporaryUrl($this->s3_key, $downloadExpiresAt),
