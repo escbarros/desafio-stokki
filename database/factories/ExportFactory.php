@@ -21,6 +21,9 @@ class ExportFactory extends Factory
         return [
             'created_from' => null,
             'created_to' => null,
+            'customer_id' => null,
+            'product_id' => null,
+            'carrier_id' => null,
             'data_version' => fake()->numberBetween(1, 1000),
             'status' => ExportStatus::Pending,
         ];

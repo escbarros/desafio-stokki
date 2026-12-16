@@ -14,6 +14,7 @@ class ListExports
     public function handle(?ExportStatus $status, int $perPage): CursorPaginator
     {
         return Export::query()
+            ->with(['customer', 'product', 'carrier'])
             ->when($status, fn ($query, ExportStatus $status) => $query->where('status', $status))
             ->orderByDesc('id')
             ->cursorPaginate($perPage);
