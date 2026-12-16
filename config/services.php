@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'viacep' => [
+        'url' => env('VIACEP_URL', 'https://viacep.com.br/ws'),
+        'timeout' => env('VIACEP_TIMEOUT', 5),
+    ],
+
 ];
