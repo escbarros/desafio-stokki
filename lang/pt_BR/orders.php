@@ -38,6 +38,8 @@ return [
         'save' => 'Salvar',
         'select_placeholder' => 'Digite para buscar',
         'no_results' => 'Nenhum resultado',
+        'load_failed' => 'Não foi possível carregar o pedido.',
+        'save_failed' => 'Não foi possível salvar o pedido. Tente novamente.',
 
         'exports' => [
             'button' => 'Exportar CSV',

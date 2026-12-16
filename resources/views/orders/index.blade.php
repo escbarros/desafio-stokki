@@ -2,10 +2,14 @@
 
 @section('title', __('panel.orders.title'))
 
+@section('plugins.TomSelect', true)
+
 @section('content')
     @if (session('success'))
         <div class="alert alert-success" role="alert">{{ session('success') }}</div>
     @endif
+
+    <div id="order-flash" class="alert alert-success d-none" role="alert"></div>
 
     <div class="card">
         <div class="card-header">
@@ -27,7 +31,7 @@
                 </div>
                 <div class="col-md-auto">
                     <button type="button" class="btn btn-outline-secondary me-1" data-bs-toggle="modal" data-bs-target="#export-modal">{{ __('orders.panel.exports.button') }}</button>
-                    <a href="{{ route('orders.create') }}" class="btn btn-primary">{{ __('orders.panel.new') }}</a>
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#order-modal">{{ __('orders.panel.new') }}</button>
                 </div>
             </div>
         </div>
@@ -54,7 +58,7 @@
                             <td class="text-end">{{ $order->quantity }}</td>
                             <td class="text-end text-nowrap">R$ {{ number_format($order->total / 100, 2, ',', '.') }}</td>
                             <td class="text-end text-nowrap">
-                                <a href="{{ route('orders.edit', $order) }}" class="btn btn-sm btn-outline-primary">{{ __('orders.panel.edit') }}</a>
+                                <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#order-modal" data-order-id="{{ $order->id }}">{{ __('orders.panel.edit') }}</button>
                                 <form method="POST" action="{{ route('orders.destroy', $order) }}" class="d-inline"
                                       onsubmit="return confirm(@js(__('orders.panel.confirm_delete', ['id' => $order->id])))">
                                     @csrf
@@ -83,5 +87,6 @@
         </div>
     </div>
 
+    @include('orders.partials.form-modal')
     @include('orders.partials.export')
 @stop
