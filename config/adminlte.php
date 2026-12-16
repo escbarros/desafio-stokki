@@ -87,7 +87,7 @@ return [
 
     'logo' => '<b>Stokki</b>',
     'logo_img' => 'vendor/adminlte/dist/assets/img/AdminLTELogo.png',
-    'logo_img_class' => 'brand-image opacity-75 shadow',
+    'logo_img_class' => 'brand-image',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs opacity-75',
     'logo_img_alt' => 'Stokki',
@@ -408,7 +408,7 @@ return [
 
     'color_mode' => [
         'enabled' => true,
-        'default' => 'auto',
+        'default' => 'dark',
         'remember' => true,
         'no_flash_script' => true,
 
@@ -535,7 +535,7 @@ return [
     |
     */
 
-    'classes_body' => 'bg-body-tertiary',
+    'classes_body' => 'st-body',
     'classes_brand' => '',
     'classes_brand_text' => 'fw-light',
     'classes_wrapper' => '',
@@ -545,9 +545,9 @@ return [
     'classes_content' => '',
     'classes_content_top_area' => '',
     'classes_content_bottom_area' => '',
-    'classes_sidebar' => 'bg-body-secondary shadow',
+    'classes_sidebar' => 'st-sidebar',
     'classes_sidebar_nav' => '',
-    'classes_topnav' => 'bg-body',
+    'classes_topnav' => 'st-topnav',
     'classes_topnav_nav' => 'navbar-expand',
     'classes_topnav_container' => 'container-fluid',
 
@@ -567,7 +567,7 @@ return [
     // the classic AdminLTE dark sidebar, 'light' for a light one, or null to
     // inherit the color mode of the page. Any other value is read as 'dark'.
 
-    'sidebar_theme' => 'dark',
+    'sidebar_theme' => null,
 
     // Behavior of the sidebar. The mini mode keeps the icons of a collapsed
     // sidebar visible, 'sidebar_collapse' starts the panel with the sidebar
@@ -1029,6 +1029,16 @@ return [
                     'type' => 'js',
                     'asset' => false,
                     'location' => '//cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js',
+                ],
+            ],
+        ],
+        'Stokki' => [
+            'active' => true,
+            'files' => [
+                [
+                    'type' => 'css',
+                    'asset' => true,
+                    'location' => 'css/stokki.css',
                 ],
             ],
         ],

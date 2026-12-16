@@ -48,4 +48,11 @@ class DashboardPageTest extends TestCase
             ->assertOk()
             ->assertDontSee('chart.umd.min.js', false);
     }
+
+    public function test_dashboard_page_links_the_theme_stylesheet(): void
+    {
+        $this->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('css/stokki.css', false);
+    }
 }
