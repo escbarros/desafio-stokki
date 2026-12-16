@@ -2,10 +2,13 @@
 
 namespace Tests\Feature\Panel;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class DashboardPageTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_dashboard_page_renders_summary_cards_and_chart_controls(): void
     {
         app()->setLocale('pt_BR');
