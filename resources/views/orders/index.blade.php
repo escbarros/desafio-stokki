@@ -75,16 +75,7 @@
                 </tbody>
             </table>
         </div>
-        <div class="card-footer d-flex justify-content-between">
-            @if ($orders->previousCursor())
-                <a href="{{ route('orders.index', array_filter(['search' => $search, 'cursor' => $orders->previousCursor()->encode()])) }}" class="btn btn-outline-secondary">{{ __('orders.panel.previous') }}</a>
-            @else
-                <span></span>
-            @endif
-            @if ($orders->hasMorePages())
-                <a href="{{ route('orders.index', array_filter(['search' => $search, 'cursor' => $orders->nextCursor()?->encode()])) }}" class="btn btn-outline-secondary">{{ __('orders.panel.next') }}</a>
-            @endif
-        </div>
+        <x-table-pagination :paginator="$orders" route="orders.index" :page="$page" :total="$total" :query="['search' => $search]" />
     </div>
 
     @include('orders.partials.form-modal')

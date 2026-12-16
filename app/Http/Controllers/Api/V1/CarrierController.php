@@ -6,6 +6,7 @@ use App\Actions\Carriers\CreateCarrier;
 use App\Actions\Carriers\DeleteCarrier;
 use App\Actions\Carriers\ListCarriers;
 use App\Actions\Carriers\UpdateCarrier;
+use App\Actions\Pagination\CountListTotal;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Carriers\IndexCarrierRequest;
 use App\Http\Requests\Carriers\StoreCarrierRequest;
@@ -17,14 +18,15 @@ use Illuminate\Http\JsonResponse;
 
 class CarrierController extends Controller
 {
-    public function index(IndexCarrierRequest $request, ListCarriers $listCarriers): JsonResponse
+    public function index(IndexCarrierRequest $request, ListCarriers $listCarriers, CountListTotal $countListTotal): JsonResponse
     {
-        $carriers = $listCarriers->handle(
-            $request->validated('search'),
-            $request->integer('per_page', 50),
-        );
+        $search = $request->validated('search');
 
-        return ApiResponse::paginated($carriers, __('carriers.messages.listed'), CarrierResource::class);
+        $carriers = $listCarriers->handle($search, $request->integer('per_page', 50));
+
+        $total = $countListTotal->handle('carriers', $listCarriers->query($search), ['search' => $search]);
+
+        return ApiResponse::paginated($carriers, __('carriers.messages.listed'), CarrierResource::class, $total);
     }
 
     public function show(Carrier $carrier): JsonResponse

@@ -6,6 +6,7 @@ use App\Actions\Orders\CreateOrder;
 use App\Actions\Orders\DeleteOrder;
 use App\Actions\Orders\ListOrders;
 use App\Actions\Orders\UpdateOrder;
+use App\Actions\Pagination\CountListTotal;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Orders\IndexOrderRequest;
 use App\Http\Requests\Orders\StoreOrderRequest;
@@ -17,16 +18,21 @@ use Illuminate\Http\JsonResponse;
 
 class OrderController extends Controller
 {
-    public function index(IndexOrderRequest $request, ListOrders $listOrders): JsonResponse
+    public function index(IndexOrderRequest $request, ListOrders $listOrders, CountListTotal $countListTotal): JsonResponse
     {
-        $orders = $listOrders->handle(
-            $request->validated('search'),
-            $request->integer('customer_id') ?: null,
-            $request->integer('carrier_id') ?: null,
-            $request->integer('per_page', 50),
-        );
+        $search = $request->validated('search');
+        $customerId = $request->integer('customer_id') ?: null;
+        $carrierId = $request->integer('carrier_id') ?: null;
 
-        return ApiResponse::paginated($orders, __('orders.messages.listed'), OrderResource::class);
+        $orders = $listOrders->handle($search, $customerId, $carrierId, $request->integer('per_page', 50));
+
+        $total = $countListTotal->handle('orders', $listOrders->query($search, $customerId, $carrierId), [
+            'search' => $search,
+            'customer_id' => $customerId,
+            'carrier_id' => $carrierId,
+        ]);
+
+        return ApiResponse::paginated($orders, __('orders.messages.listed'), OrderResource::class, $total);
     }
 
     public function show(Order $order): JsonResponse

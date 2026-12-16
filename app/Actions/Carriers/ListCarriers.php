@@ -14,10 +14,18 @@ class ListCarriers
      */
     public function handle(?string $search, int $perPage): CursorPaginator
     {
-        return Carrier::query()
-            ->when($search, fn (Builder $query, string $search) => $this->search($query, $search))
+        return $this->query($search)
             ->orderByDesc('id')
             ->cursorPaginate($perPage);
+    }
+
+    /**
+     * @return Builder<Carrier>
+     */
+    public function query(?string $search): Builder
+    {
+        return Carrier::query()
+            ->when($search, fn (Builder $query, string $search) => $this->search($query, $search));
     }
 
     /**
