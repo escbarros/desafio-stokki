@@ -4,6 +4,8 @@ return [
 
     'summary' => 'Resumo do dashboard.',
     'timeseries' => 'Série do dashboard.',
+    'top_products' => 'Produtos mais vendidos.',
+    'top_customers' => 'Clientes que mais compraram.',
 
     'panel' => [
         'orders_count' => 'Pedidos',
