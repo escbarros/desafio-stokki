@@ -5,18 +5,19 @@ namespace App\Actions\Orders;
 use App\Models\Order;
 use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Pagination\Cursor;
 
 class ListOrders
 {
     /**
      * @return CursorPaginator<int, Order>
      */
-    public function handle(?string $search, ?int $customerId, ?int $carrierId, int $perPage): CursorPaginator
+    public function handle(?string $search, ?int $customerId, ?int $carrierId, int $perPage, ?Cursor $cursor = null): CursorPaginator
     {
         return $this->query($search, $customerId, $carrierId)
             ->with(['customer', 'product', 'carrier'])
             ->orderByDesc('id')
-            ->cursorPaginate($perPage);
+            ->cursorPaginate($perPage, cursor: $cursor);
     }
 
     /**
