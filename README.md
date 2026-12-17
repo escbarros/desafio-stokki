@@ -41,6 +41,8 @@ Aplicação Laravel para gerenciar os pedidos de uma loja de informática, com p
 
 Todas as respostas seguem o envelope `{code, message, data, error, meta}`.
 
+A documentação interativa (OpenAPI, gerada pelo Scramble a partir das rotas, Form Requests e API Resources) fica em http://localhost:8080/docs/api, e o documento OpenAPI em `/docs/api.json`.
+
 ## MCP
 
 A aplicação expõe um servidor MCP em `POST /mcp` para consultar pedidos e métricas a partir de um assistente como o Claude.
@@ -97,6 +99,7 @@ Depois disso:
 | http://localhost:8080 | Painel |
 | http://localhost:8080/api/v1 | API |
 | http://localhost:8080/mcp | Servidor MCP |
+| http://localhost:8080/docs/api | Documentação da API |
 
 Para parar: `docker compose down`. Para apagar também os dados do banco: `docker compose down -v`.
 
