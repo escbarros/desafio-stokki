@@ -21,6 +21,7 @@ Aplicação Laravel para gerenciar os pedidos de uma loja de informática, com p
 - **Transportadoras**: CRUD com CNPJ validado e endereço preenchido pelo CEP via ViaCEP.
 - **Exportação CSV assíncrona**: o pedido de exportação vira um job na fila, que escreve o arquivo em lotes e entrega um link de download temporário. Exportações iguais sem mudança nos dados são reaproveitadas.
 - **API REST** em `/api/v1`: listar, consultar e criar pedidos; CRUD de transportadoras; métricas do dashboard; exportações; consulta de CEP.
+- **MCP** em `/mcp` para consultar e criar pedidos e ver métricas a partir de um assistente.
 - **Desempenho com 1 milhão de pedidos**: paginação por cursor, índices compostos para a busca por cliente e para os filtros de data, e cache das métricas no Redis, invalidado a cada escrita.
 - **Qualidade**: testes com PHPUnit, Pint e Larastan rodando no GitHub Actions a cada pull request.
 
@@ -39,6 +40,24 @@ Aplicação Laravel para gerenciar os pedidos de uma loja de informática, com p
 | GET | `/api/v1/zip-codes/{cep}` | Consulta de CEP (ViaCEP) |
 
 Todas as respostas seguem o envelope `{code, message, data, error, meta}`.
+
+## MCP
+
+A aplicação expõe um servidor MCP em `POST /mcp` para consultar pedidos e métricas a partir de um assistente como o Claude.
+
+| Tool | Descrição |
+| --- | --- |
+| `search-orders` | Lista pedidos por nome do cliente, cliente ou transportadora, com cursor e total |
+| `get-order` | Consulta um pedido por ID |
+| `create-order` | Cria um pedido, com total calculado pelo preço e quantidade |
+| `get-dashboard-summary` | Total de pedidos, faturamento e ticket médio |
+| `get-top-products`, `get-top-customers` | Rankings por período, com busca, ordenação e paginação |
+
+Para usar no Claude Code com os containers de pé:
+
+```bash
+claude mcp add --transport http --scope user stokki http://localhost:8080/mcp
+```
 
 ## Estrutura do repositório
 
@@ -77,6 +96,7 @@ Depois disso:
 | --- | --- |
 | http://localhost:8080 | Painel |
 | http://localhost:8080/api/v1 | API |
+| http://localhost:8080/mcp | Servidor MCP |
 
 Para parar: `docker compose down`. Para apagar também os dados do banco: `docker compose down -v`.
 
