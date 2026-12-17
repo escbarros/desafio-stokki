@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Support\ApiEnvelopeDocumentation;
+use Dedoc\Scramble\Scramble;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -23,5 +25,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         RateLimiter::for('api', fn (Request $request): Limit => Limit::perMinute(60)->by($request->ip()));
+
+        Scramble::configure()->withDocumentTransformers(ApiEnvelopeDocumentation::class);
     }
 }
